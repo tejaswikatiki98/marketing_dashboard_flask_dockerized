@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marketing Campaign Predictor</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+        .container {
+            width: 400px;
+            margin: auto;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #0074D9;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #005fa3;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f1f1f1;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🎯 Marketing Campaign Response Predictor</h2>
+
+    <form method="POST">
+        <label>Gender</label>
+        <select name="gender">
+            <option>M</option>
+            <option>F</option>
+        </select>
+
+        <label>Marital Status</label>
+        <select name="marital_status">
+            <option>Single</option>
+            <option>Married</option>
+            <option>Divorced</option>
+            <option>Widowed</option>
+        </select>
+
+        <label>Occupation</label>
+        <select name="occupation">
+            <option>Salaried</option>
+            <option>Self-Employed</option>
+            <option>Student</option>
+            <option>Retired</option>
+            <option>Unemployed</option>
+        </select>
+
+        <label>Age</label>
+        <input type="number" name="age" min="18" max="80" value="30">
+
+        <label>Annual Income (INR)</label>
+        <input type="number" name="income_inr" value="500000">
+
+        <label>Spending Score (1-100)</label>
+        <input type="number" name="spending_score" min="1" max="100" value="50">
+
+        <label>Number of Campaign Contacts</label>
+        <input type="number" name="campaign_contacts" min="0" max="20" value="3">
+
+        <label>Product Category</label>
+        <select name="product_category">
+            <option>Electronics</option>
+            <option>Clothing</option>
+            <option>Groceries</option>
+            <option>Furniture</option>
+            <option>Cosmetics</option>
+        </select>
+
+        <label>Preferred Channel</label>
+        <select name="preferred_channel">
+            <option>Email</option>
+            <option>SMS</option>
+            <option>Phone</option>
+            <option>In-person</option>
+        </select>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+        <h3>{{ prediction }}</h3>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
